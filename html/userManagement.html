@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management | DnD Admin</title>
+    <link rel="stylesheet" href="../style/userManagement.css">
+
+
+</head>
+<body>
+
+
+
+<div class="container">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h2 class="logo">DnD Admin</h2>
+
+        <nav>
+            <ul>
+                <li><a href="adminOverview.html">
+                    <img src="../assets/home.png" class="nav-icon"> Admin Overview
+                </a></li>
+
+
+                <li><a href="userManagement.html">
+                    <img src="../assets/users.png" class="nav-icon"> User Management
+                </a></li>
+
+                <li><a href="helpDesk.html">
+                    <img src="../assets/help.png" class="nav-icon"> Help Desk
+                </a></li>
+
+
+                <li><a href="itemManagement.html">
+                    <img src="../assets/items.png" class="nav-icon"> Item Management
+                </a></li>
+                <li><a href="bid_swap.php">
+                    <img src="../assets/bid.png" class="nav-icon"> Bid & Swap Manager
+                </a></li>
+
+            </ul>
+        </nav>
+        <footer>© 2025 DnD Admin Portal</footer>
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+
+
+        <section class="user-section">
+            <h2>All Users</h2>
+            <div class="filters-search">
+                <input type="text" class="search-bar" placeholder="Search users...">
+                <button class="search-btn">Search</button>
+
+                <label for="roleFilter">Filter by Role:</label>
+                <select id="roleFilter">
+                    <option value="">All Roles</option>
+                    <option value="Trader">Trader</option>
+                    <option value="Dealer">Dealer</option>
+                </select>
+
+
+
+                <table id="userTable">
+                    <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Role</th>
+                        <th>Email</th>
+                        <th>Requests</th> <!-- New column -->
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr><td colspan="5">Loading users...</td></tr> <!-- update colspan -->
+                    </tbody>
+                </table>
+
+        </section>
+
+
+
+    </main>
+</div>
+
+<script src="../js/userManagement.js"></script>
+</body>
+</html>

@@ -1,0 +1,276 @@
+/* === GLOBAL LAYOUT === */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: #f9f9f9;
+  color: #333;
+}
+
+.container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* === SIDEBAR === */
+.sidebar {
+    width: 220px;
+    background-color: #328E6E;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    padding-top: 20px;
+}
+
+/* Logo */
+.sidebar .logo {
+    font-size: 26px;
+    font-weight: bold;
+    margin-bottom: 30px;
+    color: black;
+    text-align: center;
+}
+
+/* Nav */
+.sidebar nav ul {
+    list-style: none;
+    width: 100%;
+    padding: 0;
+}
+
+.sidebar nav ul li {
+    width: 100%;
+    margin-bottom: 5px; /* add spacing between items */
+}
+
+.sidebar nav ul li a {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    color: black;
+    text-decoration: none;
+    transition: background 0.2s;
+    justify-content: flex-start; /* align text and icon to left */
+}
+.nav-icon {
+  width: 18px;
+  height: 18px;
+  margin-right: 10px;
+  vertical-align: middle;
+  object-fit: contain;
+  filter: brightness(0) invert(1); /* white on dark background */
+}
+
+.sidebar nav ul li a:hover .nav-icon,
+.sidebar nav ul li a.active .nav-icon {
+  filter: brightness(0) invert(0); /* black on light hover background */
+}
+
+.sidebar nav ul li a:hover,
+.sidebar nav ul li a.active {
+    background-color: #FFF8E8;
+}
+
+/* Icon spacing */
+.sidebar .icon {
+    margin-right: 10px;
+}
+
+/* Footer */
+.sidebar footer {
+    margin-top: auto;
+    padding: 10px 0;
+    text-align: center;
+    font-size: 0.8rem;
+    opacity: 0.8;
+}
+
+
+/* === MAIN CONTENT === */
+.main-content {
+  flex: 1;
+  padding: 1.5rem 2rem;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.5);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 6px;
+  max-width: 400px;
+  width: 90%;
+}
+
+/* === TOP BAR === */
+.topbar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.search-bar {
+  padding: 0.4rem 0.8rem;
+  width: 200px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.search-btn {
+  background: #328E6E;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 0.4rem 1rem;
+  cursor: pointer;
+}
+
+/* === FILTERS === */
+.filters-search {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    flex-wrap: wrap; /* wraps on smaller screens */
+    margin-bottom: 1rem;
+}
+
+.filters-search .search-bar {
+    width: 200px;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.filters-search .search-btn,
+.filters-search button#applyFilter {
+    background-color: #328E6E;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 0.4rem 1rem;
+    cursor: pointer;
+}
+
+.filters-search select {
+    padding: 0.4rem 0.6rem;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+
+
+/* === TABLE === */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+thead {
+  background: #328E6E;
+  color: white;
+}
+
+th, td {
+  padding: 0.8rem;
+  border: 1px solid #ddd;
+  text-align: left;
+}
+
+td {
+  vertical-align: middle;
+}
+
+/* Mini Profile Modal */
+.user-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.user-modal .modal-content {
+    background: white;
+    border-radius: 6px;
+    max-width: 400px;
+    width: 90%;
+    padding: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    position: relative;
+    font-size: 0.9rem;
+}
+
+.user-modal h3 {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+}
+
+.user-modal p {
+    margin: 0.3rem 0;
+}
+
+.user-modal button.close-modal {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 0.2rem 0.5rem;
+    cursor: pointer;
+}
+
+/* Requests badges */
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  color: white;
+  margin-right: 0.2rem;
+}
+
+.badge.bid {
+  background-color: #17a2b8; /* blue-ish for bids */
+}
+
+.badge.swap {
+  background-color: #ffc107; /* yellow-ish for swaps */
+  color: black;
+}
+
+
+
+/* === BUTTONS === */
+.btn {
+  border: none;
+  border-radius: 4px;
+  padding: 0.3rem 0.6rem;
+  cursor: pointer;
+  color: white;
+  font-size: 0.85rem;
+}
+
+.btn-view { background: #28a745; }
+.btn-delete { background: #dc3545; }
+
+.btn:hover {
+  opacity: 0.85;
+}

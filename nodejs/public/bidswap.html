@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bid Center and Swap Manager</title>
+    <link rel="stylesheet" href="css/bidandswap.css">
+</head>
+
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <h2 class="logo">DnD Admin</h2>
+            <nav>
+                <ul>
+                    <li><a href="adminOverview.html">
+                            <img src="assets/home.png" class="nav-icon"> Admin Overview
+                        </a></li>
+
+                    <li><a href="userManagement.html">
+                            <img src="assets/users.png" class="nav-icon"> User Management
+                        </a></li>
+
+
+                    <li><a href="itemManagement.html">
+                            <img src="assets/items.png" class="nav-icon"> Item Management
+                        </a></li>
+
+                    <li><a href="bidswap.html">
+                            <img src="assets/bid.png" class="nav-icon"> Bid & Swap Manager
+                        </a></li>
+                    <li><a href="/logout"> Logout</a></li>
+                </ul>
+            </nav>
+            <footer>© 2025 DnD Admin Portal</footer>
+        </aside>
+
+
+
+        <!-- Main Content-->
+        <main class="main-content">
+            <h2>Bid Center and Swap Manager</h2>
+
+            <!-- Tabs -->
+            <ul id="tabs">
+                <li class="active">Swap Request</li>
+                <li>Bid Auction</li>
+            </ul>
+
+            <!-- Tab Content -->
+            <div id="container">
+                <!-- Swap Tab -->
+                <div class="tab-content active">
+                    <section class="swap-section">
+                        <h3>All Swap Requests</h3>
+                        <div class="filters-search">
+                            <input type="text" class="search-bar" id="swapSearchInput" placeholder="Search swaps...">
+                            <button class="search-btn" id="swapSearchBtn">Search</button>
+
+                            <label for="swapStatusFilter">Status:</label>
+                            <select id="swapStatusFilter">
+                                <option value="all">All Status</option>
+                                <option value="pending">Pending</option>
+                                <option value="accepted">Accepted</option>
+                                <option value="rejected">Rejected</option>
+                                <option value="completed">Completed</option>
+                            </select>
+                        </div>
+
+                        <table id="swapTable">
+                            <thead>
+                                <tr>
+                                    <th>Swap ID</th>
+                                    <th>Owner</th>
+                                    <th>Offered Item</th>
+                                    <th>Requested Item</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="6">Loading swaps...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </section>
+                </div>
+
+                <!-- Bid Tab -->
+                <div class="tab-content">
+                    <section class="bid-section">
+                        <h3>All Bids</h3>
+                        <div class="filters-search">
+                            <input type="text" class="search-bar" id="bidSearchInput" placeholder="Search bids...">
+                            <button class="search-btn" id="bidSearchBtn">Search</button>
+
+                            <label for="bidStatusFilter">Status:</label>
+                            <select id="bidStatusFilter">
+                                <option value="all">All Status</option>
+                                <option value="pending">Pending</option>
+                                <option value="accepted">Accepted</option>
+                                <option value="rejected">Rejected</option>
+                                <option value="completed">Completed</option>
+                            </select>
+                        </div>
+
+                        <table id="bidTable">
+                            <thead>
+                                <tr>
+                                    <th>Bid ID</th>
+                                    <th>Item Name</th>
+                                    <th>Owner</th>
+                                    <th>Category</th>
+                                    <th>Starting Bid</th>
+                                    <th>Highest Bid</th>
+                                    <th>Total Bids</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="9">Loading bids...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Swap Modal -->
+    <div id="swapModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div class="modal-header">
+                <h3>Swap Details</h3>
+            </div>
+            <div class="modal-body">
+                <p><strong>Swap ID:</strong> <span id="modalSwapId"></span></p>
+                <p><strong>Owner:</strong> <span id="modalSwapOwner"></span></p>
+                <p><strong>Offered Item:</strong> <span id="modalOfferedItem"></span></p>
+                <p><strong>Requested Item:</strong> <span id="modalRequestedItem"></span></p>
+                <p><strong>Status:</strong> <span id="modalSwapStatus"></span></p>
+                <p><strong>Date Requested:</strong> <span id="modalSwapDate"></span></p>
+                <p><strong>Created At:</strong> <span id="modalSwapCreated"></span></p>
+            </div>
+            <div class="modal-footer">
+                <label for="swapStatusSelect">Update Status:</label>
+                <select id="swapStatusSelect">
+                    <option value="pending">Pending</option>
+                    <option value="accepted">Accepted</option>
+                    <option value="rejected">Rejected</option>
+                    <option value="completed">Completed</option>
+                </select>
+                <button class="btn btn-update" id="swapUpdateBtn">Update Status</button>
+                <button class="btn btn-delete" id="swapDeleteBtn">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bid Modal -->
+    <div id="bidModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div class="modal-header">
+                <h3>Bid Details</h3>
+            </div>
+            <div class="modal-body">
+                <p><strong>Bid ID:</strong> <span id="modalBidId"></span></p>
+                <p><strong>Item Name:</strong> <span id="modalBidItem"></span></p>
+                <p><strong>Owner:</strong> <span id="modalBidOwner"></span></p>
+                <p><strong>Category:</strong> <span id="modalBidCategory"></span></p>
+                <p><strong>Starting Bid:</strong> <span id="modalBidStarting"></span></p>
+                <p><strong>Highest Bid:</strong> <span id="modalBidHighest"></span></p>
+                <p><strong>Total Bids:</strong> <span id="modalBidTotal"></span></p>
+                <p><strong>Status:</strong> <span id="modalBidStatus"></span></p>
+                <p><strong>Created At:</strong> <span id="modalBidCreated"></span></p>
+            </div>
+            <div class="modal-footer">
+                <label for="bidStatusSelect">Update Status:</label>
+                <select id="bidStatusSelect">
+                    <option value="pending">Pending</option>
+                    <option value="accepted">Accepted</option>
+                    <option value="rejected">Rejected</option>
+                    <option value="completed">Completed</option>
+                </select>
+                <button class="btn btn-update" id="bidUpdateBtn">Update Status</button>
+                <button class="btn btn-delete" id="bidDeleteBtn">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="javascript/swap.js"></script>
+    <script src="javascript/bid.js"></script>
+    <script>
+        // Tab switching functionality
+        document.addEventListener('DOMContentLoaded', function () {
+            const tabs = document.querySelectorAll('#tabs li');
+            const containers = document.querySelectorAll('#container .tab-content');
+
+            tabs.forEach((tab, index) => {
+                tab.addEventListener('click', () => {
+                    // Remove active class from all tabs and containers
+                    containers.forEach(div => div.classList.remove('active'));
+                    tabs.forEach(t => t.classList.remove('active'));
+
+                    // Add active class to clicked tab and corresponding container
+                    tab.classList.add('active');
+                    if (containers[index]) {
+                        containers[index].classList.add('active');
+
+                        // Load data when switching to a tab
+                        if (index === 0) {
+                            if (typeof loadSwaps === 'function') {
+                                loadSwaps();
+                            }
+                        } else if (index === 1) {
+                            if (typeof loadBids === 'function') {
+                                loadBids();
+                            }
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

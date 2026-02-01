@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | DnD Admin</title>
+    <link rel="stylesheet" href="css/adminOverview.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <h2 class="logo">DnD Admin</h2>
+            <nav>
+                <ul>
+                    <li><a href="adminOverview.html" class="btn">
+                            <img src="assets/home.png" class="nav-icon"> Admin Overview
+                        </a></li>
+                    <li><a href="userManagement.html" class="btn">
+                            <img src="assets/users.png" class="nav-icon"> User Management
+                        </a></li>
+                    <li><a href="itemManagement.html" class="btn">
+                            <img src="assets/items.png" class="nav-icon"> Item Management
+                        </a></li>
+                    <li><a href="bidswap.html" class="btn">
+                            <img src="assets/bid.png" class="nav-icon"> Bid & Swap Manager
+                        </a></li>
+                    <li><a href="notifications.html" class="btn">
+                            <img src="assets/notifications.png" class="nav-icon"> Notifications
+                        </a></li>
+                    <li><a href="/logout" class="btn"> Logout</a></li>
+                </ul>
+            </nav>
+            <footer>© 2025 DnD Admin Portal</footer>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <h1>Admin Overview</h1>
+
+            <div class="overview-cards">
+                <div class="card" id="userCard">
+                    <h3>Total Users</h3>
+                    <p id="totalUsers">Loading...</p>
+                    <a href="userManagement.html" class="btn">Manage Users</a>
+                </div>
+
+                <div class="card" id="itemCard">
+                    <h3>Total Items</h3>
+                    <p id="totalItems">Loading...</p>
+                    <a href="itemManagement.html" class="btn">Manage Items</a>
+                </div>
+
+            </div>
+        </main>
+    </div>
+    <script src="javascript/adminOverview.js"></script>
+</body>
+
+</html>

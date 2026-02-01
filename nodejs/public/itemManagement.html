@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Item Management | DnD Admin</title>
+    <link rel="stylesheet" href="css/itemManagement.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <h2 class="logo">DnD Admin</h2>
+            <nav>
+                <ul>
+                    <li><a href="adminOverview.html">
+                            <img src="assets/home.png" class="nav-icon"> Admin Overview
+                        </a></li>
+
+                    <li><a href="userManagement.html">
+                            <img src="assets/users.png" class="nav-icon"> User Management
+                        </a></li>
+
+
+                    <li><a href="itemManagement.html">
+                            <img src="assets/items.png" class="nav-icon"> Item Management
+                        </a></li>
+                    <li><a href="bidswap.html">
+                            <img src="assets/bid.png" class="nav-icon"> Bid & Swap Manager
+                        </a></li>
+                    <li><a href="/logout"> Logout</a></li>
+
+                </ul>
+            </nav>
+            <footer>© 2025 DnD Admin Portal</footer>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <section class="item-section">
+                <h2>All Items</h2>
+
+                <div class="filters-search">
+                    <!-- Search Bar -->
+                    <input type="text" id="searchInput" class="search-bar" placeholder="Search items...">
+                    <button class="search-btn" id="searchBtn">Search</button>
+
+                    <!-- Filter by Type -->
+                    <label for="typeFilter">Type:</label>
+                    <select id="typeFilter">
+                        <option value="">All Types</option>
+                        <option value="Swap">Swap</option>
+                        <option value="Bid">Bid</option>
+                    </select>
+
+                    <!-- Filter by Status -->
+                    <label for="statusFilter">Status:</label>
+                    <select id="statusFilter">
+                        <option value="">All Status</option>
+                        <option value="Available">Available</option>
+                        <option value="Swapped">Swapped</option>
+                        <option value="Sold">Sold</option>
+                    </select>
+
+                    <!-- Filter by Category -->
+                    <label for="categoryFilter">Category:</label>
+                    <select id="categoryFilter">
+                        <option value="">All Categories</option>
+                        <option value="Fashion">Fashion</option>
+                        <option value="Bags">Bags</option>
+                        <option value="Shoes">Shoes</option>
+                        <option value="Accessories">Accessories</option>
+                        <option value="Electronics">Electronics</option>
+                    </select>
+
+
+                    <button id="applyFilter">Apply</button>
+                </div>
+
+                <table id="itemTable">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Owner</th>
+                            <th>Category</th>
+                            <th>Condition</th>
+                            <th>Status</th>
+                            <th>Type</th>
+                            <th>Estimated Value</th>
+                            <th>Auction Start</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td colspan="9">Loading items...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+
+
+    <!-- Item Details Modal -->
+    <div id="itemModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div class="modal-header">
+                <h3 id="modalTitle">Item Title</h3>
+                <p id="modalOwner">Owner: </p>
+            </div>
+            <div class="modal-body">
+                <p><strong>Category:</strong> <span id="modalCategory"></span></p>
+                <p><strong>Condition:</strong> <span id="modalCondition"></span></p>
+                <p><strong>Status:</strong> <span id="modalStatus"></span></p>
+                <p><strong>Type:</strong> <span id="modalType"></span></p>
+                <p><strong>Estimated Value:</strong> <span id="modalValue"></span></p>
+                <p><strong>Auction Start Price:</strong> <span id="modalStart"></span></p>
+                <p><strong>Date Posted:</strong> <span id="modalDate"></span></p>
+                <p><strong>Duration:</strong> <span id="modalDuration"></span></p>
+                <p><strong>Description:</strong></p>
+                <p id="modalDesc"></p>
+            </div>
+        </div>
+    </div>
+
+
+
+    <script src="javascript/itemManagement.js"></script>
+</body>
+
+</html>

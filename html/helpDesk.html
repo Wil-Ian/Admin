@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help Desk | DnD Admin</title>
+    <link rel="stylesheet" href="../style/helpDesk.css">
+</head>
+<body>
+<div class="container">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h2 class="logo">DnD Admin</h2>
+        <nav>
+            <ul>
+                <li><a href="adminOverview.html"><img src="../assets/home.png" class="nav-icon"> Admin Overview</a></li>
+                <li><a href="userManagement.html"><img src="../assets/users.png" class="nav-icon"> User Management</a></li>
+                <li><a href="helpDesk.html">
+                    <img src="../assets/help.png" class="nav-icon"> Help Desk
+                </a></li>
+                <li><a href="itemManagement.html"><img src="../assets/items.png" class="nav-icon"> Item Management</a></li>
+
+            </ul>
+        </nav>
+        <footer>© 2025 DnD Admin Portal</footer>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <section class="report-section">
+            <h2>Help Desk Reports</h2>
+
+            <div class="filters-search">
+                <!-- Search Bar -->
+                <input type="text" id="searchInput" class="search-bar" placeholder="Search User...">
+                <button class="search-btn" id="searchBtn">Search</button>
+
+                <!-- Filter by Status -->
+                <label for="statusFilter">Status:</label>
+                <select id="statusFilter">
+                    <option value="">All Status</option>
+                    <option value="Open">Open</option>
+                    <option value="Resolved">Resolved</option>
+                    <option value="Closed">Closed</option>
+                </select>
+
+                <!-- Filter by Category -->
+                <label for="issueFilter">Category:</label>
+                <select id="issueFilter">
+                    <option value="">All Categories</option>
+                    <option value="Technical">Technical</option>
+                    <option value="Payment">Payment</option>
+                    <option value="Account">Account</option>
+                    <option value="Bidding">Bidding</option>
+                    <option value="Swap/Trade">Swap/Trade</option>
+                    <option value="Other">Other</option>
+                </select>
+
+
+                <button id="applyFilter">Apply</button>
+            </div>
+
+
+            <table id="reportsTable">
+                <thead>
+                <tr>
+                    <th>Report ID</th>
+                    <th>User</th>
+                    <th>Issue Type</th>
+                    <th>Description</th>
+                    <th>Status</th>
+                    <th>Admin Response</th>
+                    <th>Created At</th>
+                    <th>Action</th>
+                </tr>
+                </thead>
+                <tbody id="reportsTableBody">
+                <tr><td colspan="8">Loading reports...</td></tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+</div>
+
+<script src="../js/helpDesk.js"></script>
+</body>
+</html>
